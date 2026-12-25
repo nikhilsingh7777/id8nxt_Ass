@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pulse · Service overview</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<header><nav>
+  <strong><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 17h7l4-12 6 22 4-10h7"/></svg>Pulse</strong>
+  <span class="active">Overview</span>
+  <button id="quality">Data quality <b id="count"></b></button>
+  <button id="download"><i data-icon="download"></i>Export CSV</button>
+</nav></header>
+<main>
+  <p id="loading" role="status">Loading service usage…</p>
+  <div id="dashboard" hidden>
+    <div class="heading">
+      <h1>Service overview</h1>
+      <div class="filters">
+        <label class="control"><i data-icon="layers"></i><select id="service" aria-label="Filter by service"><option value="">All services</option></select></label>
+        <button class="control" id="dates"><i data-icon="calendar"></i><span id="range"></span><i data-icon="down"></i></button>
+      </div>
+    </div>
+    <section id="cards" aria-label="Summary"></section>
+    <section class="panel">
+      <div class="line"><h2>Traffic &amp; reliability</h2><div class="legend"><span>Requests</span><span>Error rate</span></div></div>
+      <div id="plot"></div>
+      <div id="insight" role="status"></div>
+    </section>
+    <section class="panel table">
+      <div class="line"><h2>Service breakdown</h2><label class="control"><i data-icon="search"></i><input id="query" type="search" placeholder="Search services" aria-label="Search services in table"></label></div>
+      <div class="scroll"><table>
+        <thead><tr><th>Service</th><th>Requests</th><th>Errors</th><th>Error rate</th><th>Avg daily p95</th><th>Cost (USD)</th><th>Rate trend</th></tr></thead>
+        <tbody id="body"></tbody>
+      </table></div>
+      <p id="note"></p>
+    </section>
+  </div>
+</main>
+<dialog id="audit"><form method="dialog"><div class="line"><h2>Data quality</h2><button aria-label="Close">✕</button></div><p>All records in the source file</p><div id="issues"></div></form></dialog>
+<dialog id="picker"><form id="period">
+  <div class="line"><h2>Date range</h2><button type="button" id="close" aria-label="Close">✕</button></div>
+  <label>From<input type="date" id="start" required></label>
+  <label>Through<input type="date" id="end" required></label>
+  <div class="line"><button id="reset" type="button">Full range</button><button class="primary">Apply range</button></div>
+</form></dialog>
+</body></html>
