@@ -19,7 +19,7 @@ export function clean(records) {
     if (previous) {
       report(JSON.stringify(previous) === JSON.stringify(row)
         ? 'Duplicate removed.'
-        : 'Conflicting service record. Kept the first row and excluded this one.')
+        : 'Conflicting counts. Kept the first row and excluded this one. Daily totals are incomplete.')
       continue
     }
     seen.set(key, row)
